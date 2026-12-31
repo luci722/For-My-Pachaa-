@@ -904,9 +904,10 @@ function sendPing(eventName) {
   fetch(NOTIFY_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({ message: 'hi', event: eventName })
-  }).catch(() => {});
-}
+    body: JSON.stringify({
+      message: new Date().toLocaleString(),
+      event: eventName
+    })
   </script>
 </body>
 </html>
