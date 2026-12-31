@@ -908,7 +908,7 @@ function sendPing(eventName) {
   }).catch(() => {});
 }
     let leftTabAt = 0;
-
+   
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') {
     leftTabAt = Date.now();
@@ -916,7 +916,7 @@ document.addEventListener('visibilitychange', () => {
     // Only ping if they actually left the tab for at least 5 seconds
     // AND the envelope is already open
     const awayLongEnough = leftTabAt && (Date.now() - leftTabAt > 5000);
-    if (awayLongEnough && typeof envelopeOpened !== 'undefined' && envelopeOpened) {
+    if (awayLongEnough && isEnvelopeOpen) {
       sendPing('tab_reopened');
     }
     leftTabAt = 0;
