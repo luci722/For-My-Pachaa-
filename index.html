@@ -907,6 +907,21 @@ function sendPing(eventName) {
     })
   }).catch(() => {});
 }
+    let leftTabAt = 0;
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') {
+    leftTabAt = Date.now();
+  } else if (document.visibilityState === 'visible') {
+    // Only ping if they actually left the tab for at least 5 seconds
+    // AND the envelope is already open
+    const awayLongEnough = leftTabAt && (Date.now() - leftTabAt > 5000);
+    if (awayLongEnough && typeof envelopeOpened !== 'undefined' && envelopeOpened) {
+      sendPing('tab_reopened');
+    }
+    leftTabAt = 0;
+  }
+});
   </script>
 </body>
 </html>
