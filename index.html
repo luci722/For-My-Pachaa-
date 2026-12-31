@@ -355,14 +355,14 @@
   font-family: 'Lora', serif;
   font-size: 0.92rem;
   font-style: italic;
-  color: #f3e5c8;
+  color: #7a5460;
   margin: 0 0 12px;
   line-height: 1.5;
 }
 .audio-line.after {
   margin: 14px 0 0;
   font-style: normal;
-  color: #e6c67c;
+  color: #7a5460;
 }
 .cat-play-btn {
   display: inline-flex;
@@ -370,9 +370,9 @@
   gap: 8px;
   padding: 9px 20px;
   background: rgba(212, 175, 55, 0.12);
-  border: 1px solid rgba(212, 175, 55, 0.6);
+  border: 1px solid #b89635(212, 175, 55, 0.6);
   border-radius: 999px;
-  color: #f5d88f;
+  color: #4a3525;
   font-family: 'Cinzel', serif;
   font-size: 0.78rem;
   letter-spacing: 0.12em;
@@ -812,7 +812,13 @@
     function openEnvelope() {
       if (isEnvelopeOpen) return;
       isEnvelopeOpen = true;
-
+function openEnvelope() {
+  if (isEnvelopeOpen) return;
+  isEnvelopeOpen = true;
+  if (!sessionStorage.getItem('pachaa_opened')) {
+    sessionStorage.setItem('pachaa_opened', '1');
+    sendPing('envelope_opened');
+  }
       envelope.classList.add('is-open');
       introCaption.classList.add('is-hidden');
       tapHint.classList.add('is-hidden');
@@ -877,7 +883,13 @@ function setPlayingUI(isPlaying) {
 catPlayBtn.addEventListener('click', (e) => {
   e.stopPropagation();
   if (catSong.paused) {
-    catSong.play().then(() => setPlayingUI(true)).catch(() => {});
+    catSong.play().then(() => {
+      setPlayingUI(true);
+      if (!sessionStorage.getItem('pachaa_played')) {
+        sessionStorage.setItem('pachaa_played', '1');
+        sendPing('cat_song_played');
+      }
+    }).catch(() => {});
   } else {
     catSong.pause();
     setPlayingUI(false);
@@ -888,15 +900,15 @@ catSong.addEventListener('ended', () => {
   catSong.currentTime = 0;
   setPlayingUI(false);
 });
-    const NOTIFY_URL = 'https://formspree.io/f/xrpkdlve';
+const NOTIFY_URL = 'https://formspree.io/f/xrpkdlve';
 
 function sendPing(eventName) {
-  if (!NOTIFY_URL.includes('https://formspree.io/f/xrpkdlve')) {
-    const body = new FormData();
-    body.append('message', 'hi');
-    body.append('event', eventName);
-    fetch(NOTIFY_URL, { method: 'POST', body, mode: 'no-cors' }).catch(() => {});
-  }
+  if (!NOTIFY_URL || NOTIFY_URL.endsWith('/f/')) return;
+  fetch(NOTIFY_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ message: 'hi', event: eventName })
+  }).catch(() => {});
 }
   </script>
 </body>
