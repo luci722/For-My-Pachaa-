@@ -882,10 +882,7 @@ catPlayBtn.addEventListener('click', (e) => {
   if (catSong.paused) {
     catSong.play().then(() => {
       setPlayingUI(true);
-      if (!sessionStorage.getItem('pachaa_played')) {
-        sessionStorage.setItem('pachaa_played', '1');
-        sendPing('cat_song_played');
-      }
+      sendPing('cat_song_played');
     }).catch(() => {});
   } else {
     catSong.pause();
