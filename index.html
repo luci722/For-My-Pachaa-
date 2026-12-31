@@ -344,7 +344,41 @@
       0%, 100% { opacity: 0.82; }
       50% { opacity: 1; }
     }
-  </style>
+    .audio-memory {
+  margin: 22px 0;
+  padding: 16px 14px;
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  text-align: center;
+}
+.audio-line {
+  font-family: 'Lora', serif;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: #f3e5c8;
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.audio-line.after {
+  margin: 14px 0 0;
+  font-style: normal;
+  color: #e6c67c;
+}
+.cat-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 999px;
+  color: #f5d88f;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;}
+    </style>
 </head>
 <body class="flex items-center justify-center relative">
   <!-- Subtle Twinkling Stars -->
@@ -532,7 +566,15 @@
       </p>
 
       <div class="gold-divider w-28 mb-5"></div>
-
+<div class="audio-memory">
+  <p class="audio-line">Just a reminder that we had our share of laughs this year—listen to this.</p>
+  <audio id="catSong" src="cat-song.mp3" preload="metadata"></audio>
+  <button type="button" id="catPlayBtn" class="cat-play-btn">
+    <span id="catPlayIcon">▶</span>
+    <span id="catPlayLabel">Play</span>
+  </button>
+  <p class="audio-line after">Let’s step into 2027 with the same fun and joy, together.</p>
+</div>
       <!-- Signature: Cinzel (Bold, Uppercase, Letter-Spaced, Antique Gold) -->
       <p class="font-cinzel font-bold uppercase text-xl sm:text-2xl tracking-[0.18em] gold-signature-ink mb-6">
         &mdash; From GANESH D
@@ -822,6 +864,40 @@
       launchSalvo(2);
       requestAnimationFrame(animate);
     };
+    const catSong = document.getElementById('catSong');
+const catPlayBtn = document.getElementById('catPlayBtn');
+const catPlayIcon = document.getElementById('catPlayIcon');
+const catPlayLabel = document.getElementById('catPlayLabel');
+
+function setPlayingUI(isPlaying) {
+  catPlayIcon.textContent = isPlaying ? '❚❚' : '▶';
+  catPlayLabel.textContent = isPlaying ? 'Pause' : 'Play';
+}
+
+catPlayBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (catSong.paused) {
+    catSong.play().then(() => setPlayingUI(true)).catch(() => {});
+  } else {
+    catSong.pause();
+    setPlayingUI(false);
+  }
+});
+
+catSong.addEventListener('ended', () => {
+  catSong.currentTime = 0;
+  setPlayingUI(false);
+});
+    const NOTIFY_URL = 'https://formspree.io/f/xrpkdlve';
+
+function sendPing(eventName) {
+  if (!NOTIFY_URL.includes('https://formspree.io/f/xrpkdlve')) {
+    const body = new FormData();
+    body.append('message', 'hi');
+    body.append('event', eventName);
+    fetch(NOTIFY_URL, { method: 'POST', body, mode: 'no-cors' }).catch(() => {});
+  }
+}
   </script>
 </body>
 </html>
