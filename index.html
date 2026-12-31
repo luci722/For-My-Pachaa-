@@ -908,6 +908,8 @@ function sendPing(eventName) {
       message: new Date().toLocaleString(),
       event: eventName
     })
+  }).catch(() => {});
+}
   </script>
 </body>
 </html>
